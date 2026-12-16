@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: godaddy-production-deployment
+  cancel-in-progress: false
+
 jobs:
   web-deploy:
     name: Build and Deploy
@@ -28,6 +32,7 @@ jobs:
       run: npm run build
 
     - name: Sync changed files via FTP
+      if: github.repository == 'astrologervishwanathguruji-cmd/Vishwanathguruji'
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
         server: ${{ secrets.FTP_SERVER }}
@@ -36,12 +41,7 @@ jobs:
         port: 21
         local-dir: ./out/
         server-dir: public_html/
-        # dangerous-clean-slate: true wipes the remote public_html/ on every deploy
-        # and uploads the full build fresh.  This prevents the "550 Can't change
-        # directory" FTP error that occurs when the saved sync-state references a
-        # stale _next/<hash>/ folder that was deleted from the server between runs.
-        # Switch to false (and re-add state-name) only if deploy times become a
-        # concern and the server is never manually modified between deployments.
+        # Preserve files outside the managed deployment.
         dry-run: false
         dangerous-clean-slate: false
         exclude: |
