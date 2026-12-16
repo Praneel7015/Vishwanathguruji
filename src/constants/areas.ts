@@ -170,15 +170,6 @@ export const SERVICE_AREAS: ServiceArea[] = [
     geo: { latitude: 12.9915, longitude: 77.5535 },
   },
   {
-    slug: 'rajaji-nagar',
-    name: 'Rajaji Nagar',
-    city: 'Bangalore',
-    region: 'Karnataka',
-    blurb:
-      'A second URL variant for Rajaji Nagar so seekers reach Guruji whichever spelling they search for.',
-    geo: { latitude: 12.9915, longitude: 77.5535 },
-  },
-  {
     slug: 'sarjapur-road',
     name: 'Sarjapur Road',
     city: 'Bangalore',
