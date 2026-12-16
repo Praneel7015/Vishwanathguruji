@@ -1,0 +1,81 @@
+settings:
+  config: false
+  content:
+    merge: true
+
+# Existing covers share this library with site artwork. Restrict collaborators
+# to View and Upload in Pages CMS before inviting them to production.
+media:
+  input: public/images
+  output: /images
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+  maxsize: 5MB
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/content/blogs
+    filename: '{slug}.md'
+    subfolders: false
+    create:
+      label: Write a post
+    operations:
+      rename: false
+      delete: false
+    view:
+      primary: title
+      fields: [title, date, category, featured]
+      search: [title, slug, category]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: slug
+        label: URL ending
+        type: string
+        required: true
+        description: Choose a unique ending such as understanding-vedic-timing. Keep it unchanged once published so links keep working.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters and numbers with a single hyphen between words.
+      - name: excerpt
+        label: Short summary
+        type: text
+        required: true
+        description: Write one or two sentences for the blog listing and search results.
+      - name: date
+        label: Article date
+        type: date
+        required: true
+        description: This controls sorting. A future date does not delay publication.
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: Category
+        type: string
+        default: Astrology
+        required: true
+      - name: image
+        label: Cover image
+        type: image
+        required: true
+        description: Choose a landscape image, ideally 16 by 9. Upload a new file to change the cover.
+      - name: featured
+        label: Feature on the blog
+        type: boolean
+        default: false
+        description: The newest featured article appears at the top of the blog.
+      - name: body
+        label: Article
+        type: rich-text
+        required: true
+        description: Start with the introduction. Use heading level 2 for sections.
+        options:
+          format: markdown

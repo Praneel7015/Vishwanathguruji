@@ -1,88 +1,52 @@
-# 📝 How to Add a New Blog Post Manually
+# Publishing blog posts with Pages CMS
 
-Adding a new blog post is now super easy! Each blog post lives in its own simple `.md` (Markdown) file inside `src/content/blogs/`.
+## Set up a development trial
 
----
+1. The repository owner signs in at [Pages CMS](https://app.pagescms.org/) using GitHub. Install the app for only `Praneel7015/Vishwanathguruji` for the trial.
+2. Open the project and choose `feature/pages-cms`. Confirm that **Blog posts** lists the existing articles. The GoDaddy workflow runs only on the production fork's main branch. Trial commits can still be visible on GitHub or in previews. Use public sample content only.
+3. As the owner, test creating a post with a new cover and editing it. Check both the saved Markdown and the rendered page. Remove trial posts and unused test uploads in Git before merging.
+4. To go live, merge the reviewed changes into the parent main branch, sync the production fork, and have its owner install Pages CMS for `astrologervishwanathguruji-cmd/Vishwanathguruji`. Open that fork's `main` for publishing. Check the first deployment in GitHub Actions.
 
-## Step 1: Add the Blog Image (Optional but Recommended)
+## Control access
 
-Save your blog post cover image (JPG, PNG, or WebP) inside:
-`public/images/`
-*Example*: `public/images/my-new-blog-image.jpg`
+Only a trusted owner should manage the GitHub installation. Use two-factor authentication and separate accounts. Never send editors a GitHub token, password or FTP credentials.
 
----
+- For one owner who writes the posts, leave **Collaborators** empty. Review GitHub write access because writers are CMS managers.
+- For other editors, use [individual email invitations](https://pagescms.org/docs/guides/collaborators/). On hosted Pro, create a [Blog editors role](https://pagescms.org/docs/guides/roles/) first. Restrict it to the intended branch. Allow Blog posts View, Create and Edit, and Media View and Upload. Leave deletion, replacement, renaming and action permissions off. Remove Full access when assigning the role.
+- Without roles, collaborators can change shared images across branches. The image folder contains site artwork too. Keep access owner-only if these permissions are too broad. Hiding settings and disabling post deletion in the form do not restrict direct GitHub access.
+- Test permissions with a separate collaborator account. Check that replacing a site image, deleting a post and writing to another branch are blocked. Remove departing editors from Collaborators and review GitHub access separately.
 
-## Step 2: Create a New Markdown File
+## Write or update a post
 
-1. Navigate to:
-   `src/content/blogs/`
+1. Open **Blog posts** and choose **Write a post** or search for an existing title.
+2. Enter a title and a unique URL ending such as `understanding-vedic-timing`. Leave an existing URL ending unchanged. It controls the published link even if the filename stays the same.
+3. Add the summary, date, category and a landscape JPG, PNG or WebP cover up to 5 MB. Choose an existing cover or upload a new one. Avoid replacing shared images.
+4. Write the article in the visual editor. The page already displays the title. Use heading level 2 for sections. The newest featured article gets the top spot.
+5. Review before saving. **Saving on the production branch starts publication.** A future date does not schedule a post. Uploads can trigger their own build.
+6. Check [production Actions](https://github.com/astrologervishwanathguruji-cmd/Vishwanathguruji/actions) and the [blog](https://vishwanathguruji.com/blog/). If the build fails, correct the named post or missing cover and save again.
 
-2. Create a new `.md` file named after your blog's topic/slug:
-   *Example*: `my-new-blog-post.md`
+## Developer checks
 
-3. Copy and paste the template below into your new file:
+Run `npm run prebuild` to check the posts, URL endings and covers. Run `npm run build` to check the full static export. To undo a published edit, revert the affected commit in the production fork, keeping any images still in use. Before deploying code changes, bring new client posts back into the parent repository.
+
+### Manual fallback
+
+Save the cover in `public/images/` and the article in `src/content/blogs/understanding-vedic-timing.md`. Adapt this template, run the checks, and commit the cover and article together on the intended branch.
 
 ```markdown
 ---
-slug: "my-new-blog-post"
-title: "My New Blog Post Title"
-excerpt: "A short 1-2 sentence preview summary of the post for search engines and cards."
+slug: "understanding-vedic-timing"
+title: "Understanding Vedic Timing"
+excerpt: "An introduction to how families traditionally choose a date for an event."
 date: "2026-08-01"
-image: "/images/my-new-blog-image.jpg"
+image: "/images/understanding-vedic-timing.jpg"
 category: "Astrology"
 featured: false
 ---
 
-Write your opening introduction paragraph here.
+Write the introduction here.
 
-## First Section Heading
+## First section
 
-Write your section content here. You can use normal text formatting:
-
-• Bullet point 1
-• Bullet point 2
-
-## Second Section Heading
-
-Add as many sections as you like.
-
-## Conclusion
-
-Final summary and contact advice.
-```
-
----
-
-## Header Field Reference
-
-| Field | Description | Example |
-| :--- | :--- | :--- |
-| **`slug`** | Unique URL identifier (lowercase, hyphens) | `"my-new-blog-post"` |
-| **`title`** | Article title displayed at the top | `"How Vastu Shastra Helps Your Home"` |
-| **`excerpt`** | 1-2 sentence preview text used in cards & Google SEO | `"Discover how Vastu Shastra balances natural elements..."` |
-| **`date`** | Publication date (`YYYY-MM-DD`) | `"2026-08-01"` |
-| **`image`** | Image path in `public/images/` | `"/images/my-image.jpg"` |
-| **`category`** | Topic badge shown above title | `"Astrology"`, `"Vastu Shastra"`, `"Doshas"`, `"Remedies"` |
-| **`featured`** | `true` or `false` — whether to highlight as featured post | `false` |
-
----
-
-## Step 3: Test Locally
-
-To test your new blog post on your computer:
-
-```bash
-npm run dev
-```
-
-Visit: `http://localhost:3000/blog/my-new-blog-post`
-
----
-
-## Step 4: Publish to GitHub
-
-```bash
-git add .
-git commit -m "feat: add new blog post - My New Blog Post"
-git push origin main
+Write the section here.
 ```
