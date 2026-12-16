@@ -3,11 +3,10 @@ settings:
   content:
     merge: true
 
-# Existing covers share this library with site artwork. Restrict collaborators
-# to View and Upload in Pages CMS before inviting them to production.
+# Keep the site's shared artwork outside the editable library.
 media:
-  input: public/images
-  output: /images
+  input: public/blog-images
+  output: /blog-images
   extensions: [jpg, jpeg, png, webp]
   rename: random
   maxsize: 5MB
@@ -17,7 +16,7 @@ content:
     label: Blog posts
     type: collection
     path: src/content/blogs
-    filename: '{slug}.md'
+    filename: '{primary}.md'
     subfolders: false
     create:
       label: Write a post
@@ -27,7 +26,7 @@ content:
     view:
       primary: title
       fields: [title, date, category, featured]
-      search: [title, slug, category]
+      search: [title, category]
       sort: [date, title]
       default:
         sort: date
@@ -37,14 +36,6 @@ content:
         label: Article title
         type: string
         required: true
-      - name: slug
-        label: URL ending
-        type: string
-        required: true
-        description: Choose a unique ending such as understanding-vedic-timing. Keep it unchanged once published so links keep working.
-        pattern:
-          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
-          message: Use lowercase letters and numbers with a single hyphen between words.
       - name: excerpt
         label: Short summary
         type: text
@@ -62,11 +53,10 @@ content:
         type: string
         default: Astrology
         required: true
-      - name: image
-        label: Cover image
+      - name: cover
+        label: New cover image
         type: image
-        required: true
-        description: Choose a landscape image, ideally 16 by 9. Upload a new file to change the cover.
+        description: Choose a landscape image or leave blank for the original cover on older posts and a default cover on new posts. Upload a new file to change an image.
       - name: featured
         label: Feature on the blog
         type: boolean

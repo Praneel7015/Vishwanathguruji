@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+    # Pages CMS uploads media before the article is saved. Publish both on save.
+    paths-ignore:
+      - 'public/blog-images/**'
 
 concurrency:
   group: godaddy-production-deployment

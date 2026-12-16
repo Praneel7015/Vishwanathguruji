@@ -4,23 +4,24 @@ import matter from 'gray-matter';
 
 const config = matter.engines.yaml.parse(fs.readFileSync('.pages.yml', 'utf8'));
 const posts = config.content.find(item => item.name === 'posts');
-const { input, output, extensions } = config.media;
+const { output, extensions } = config.media;
 const slugs = new Map();
 
 for (const file of fs.readdirSync(posts.path).filter(name => name.endsWith('.md'))) {
   const fail = message => { throw new Error(`${file}: ${message}`); };
   const { data, content } = matter(fs.readFileSync(path.join(posts.path, file)));
+  if (data.date instanceof Date) data.date = data.date.toISOString().slice(0, 10);
   for (const field of posts.fields) {
     const value = field.name === 'body' ? content : data[field.name];
     if (field.required && (typeof value !== 'string' || !value.trim())) {
       fail(`Missing or invalid ${field.name}`);
     }
-    if (field.pattern && !new RegExp(field.pattern.regex).test(value)) {
-      fail(field.pattern.message);
-    }
   }
-  if (slugs.has(data.slug)) fail(`URL already used by ${slugs.get(data.slug)}`);
-  slugs.set(data.slug, file);
+  // Older entries keep their explicit slugs. New entries use the stable filename.
+  const slug = data.slug || path.basename(file, '.md');
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail('Invalid blog URL ending');
+  if (slugs.has(slug)) fail(`URL already used by ${slugs.get(slug)}`);
+  slugs.set(slug, file);
   if (data.featured !== undefined && typeof data.featured !== 'boolean') {
     fail('Featured must be true or false');
   }
@@ -28,11 +29,13 @@ for (const file of fs.readdirSync(posts.path).filter(name => name.endsWith('.md'
   if (Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== data.date) {
     fail('Use a valid YYYY-MM-DD date');
   }
-  const relative = data.image.slice(output.length + 1);
-  if (!data.image.startsWith(output + '/') || relative.split('/').includes('..') ||
-      !extensions.includes(path.extname(relative).slice(1).toLowerCase()) ||
-      !fs.statSync(path.join(input, relative), { throwIfNoEntry: false })?.isFile()) {
-    fail(`Missing or invalid cover image: ${data.image}`);
+  const image = data.cover || data.image || '/images/blog1.jpg';
+  const prefix = data.cover ? output : '/images';
+  if (typeof image !== 'string' || !image.startsWith(prefix + '/') ||
+      image.split('/').includes('..') || image.includes('\\') ||
+      !extensions.includes(path.extname(image).slice(1).toLowerCase()) ||
+      !fs.statSync(path.join('public', image), { throwIfNoEntry: false })?.isFile()) {
+    fail(`Missing or invalid cover image: ${image}`);
   }
 }
 
