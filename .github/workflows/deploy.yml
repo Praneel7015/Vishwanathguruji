@@ -40,7 +40,7 @@ jobs:
         password: ${{ secrets.FTP_PASSWORD }}
         port: 21
         local-dir: ./out/
-        server-dir: public_html/
+        server-dir: /
         # Preserve files outside the managed deployment.
         dry-run: false
         dangerous-clean-slate: false
