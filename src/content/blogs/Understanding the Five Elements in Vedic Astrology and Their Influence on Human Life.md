@@ -3,7 +3,7 @@ slug: "understanding-five-elements-vedic-astrology-human-life"
 title: "Understanding the Five Elements in Vedic Astrology and Their Influence on Human Life"
 excerpt: "Explore the five elements in Vedic astrology, their traditional meanings, zodiac associations, and influence on personality and birth chart interpretation."
 date: "2026-12-27"
-image: "/images/Understanding-Five-Elements-Vedic-Astrology.jpg"
+image: "/images/blog1.jpg"
 category: "Astrology"
 featured: true
 ---
