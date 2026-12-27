@@ -31,8 +31,15 @@ jobs:
     - name: Install dependencies
       run: npm ci
 
+    - name: Check application versioning
+      run: node --test scripts/build-id.test.mjs
+
     - name: Build Project
       run: npm run build
+
+    # The FTP action also removes previously managed files missing from out/.
+    - name: Verify exported pages and covers before syncing
+      run: node scripts/check-blog.mjs --export
 
     - name: Sync changed files via FTP
       if: github.repository == 'astrologervishwanathguruji-cmd/Vishwanathguruji'
