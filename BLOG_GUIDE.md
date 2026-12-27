@@ -27,3 +27,11 @@ The website administrator controls publishing from [the website repository](http
 - Check the most recent website deployment. If it is queued, let it finish. If a cover is missing, select a fresh upload in the named article and save again.
 - For a temporary connection failure, the administrator can open the latest failed run in Actions and choose **Re-run failed jobs** after other deployments finish.
 - To correct a published article, open it, make the correction and save. Previously committed versions remain available in GitHub history.
+
+## How deployment decides what to upload
+
+Every article save rebuilds the whole static site. The application version stays the same for Markdown and cover changes. The FTP step compares the exported files with its saved record and sends changed files. A new article also updates the Recent Articles links on older articles. An edit to just the body usually affects only that article.
+
+The first deployment of this optimization and subsequent code or dependency updates can take longer because the application version changes. Keep the FTP destination and its `.ftp-deploy-sync-state.json` file intact. A missing record can cause a full upload. The workflow checks the home page, blog index, sitemap, article pages and covers before FTP starts. It can still remove previously deployed files that disappear from the export.
+
+For developers, run `node --test scripts/build-id.test.mjs`, `npm run build` and `node scripts/check-blog.mjs --export` before deploying. If application code or build configuration moves outside the paths in `scripts/build-id.mjs`, update its input list.

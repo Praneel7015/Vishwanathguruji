@@ -6,6 +6,16 @@ const config = matter.engines.yaml.parse(fs.readFileSync('.pages.yml', 'utf8'));
 const posts = config.content.find(item => item.name === 'posts');
 const { output, extensions } = config.media;
 const slugs = new Map();
+const checkExport = process.argv.includes('--export');
+
+function requireExport(file) {
+  const stat = fs.statSync(path.join('out', file), { throwIfNoEntry: false });
+  if (!stat?.isFile() || !stat.size) throw new Error(`Missing or empty export: ${file}`);
+}
+
+if (checkExport) {
+  for (const file of ['index.html', 'blog/index.html', 'sitemap.xml']) requireExport(file);
+}
 
 for (const file of fs.readdirSync(posts.path).filter(name => name.endsWith('.md'))) {
   const fail = message => { throw new Error(`${file}: ${message}`); };
@@ -36,6 +46,10 @@ for (const file of fs.readdirSync(posts.path).filter(name => name.endsWith('.md'
       !extensions.includes(path.extname(image).slice(1).toLowerCase()) ||
       !fs.statSync(path.join('public', image), { throwIfNoEntry: false })?.isFile()) {
     fail(`Missing or invalid cover image: ${image}`);
+  }
+  if (checkExport) {
+    requireExport(`blog/${slug}/index.html`);
+    requireExport(image);
   }
 }
 
