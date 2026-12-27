@@ -1,88 +1,29 @@
-# 📝 How to Add a New Blog Post Manually
+# Publishing on Vishwanath Guruji
 
-Adding a new blog post is now super easy! Each blog post lives in its own simple `.md` (Markdown) file inside `src/content/blogs/`.
+The website administrator controls publishing from [the website repository](https://github.com/astrologervishwanathguruji-cmd/Vishwanathguruji). Routine posts and corrections need no developer approval, manual file transfers or repository syncing.
 
----
+## One-time setup for the website administrator
 
-## Step 1: Add the Blog Image (Optional but Recommended)
+1. Confirm that the website repository's `main` branch contains `.pages.yml` and the updated deployment workflow. Check that the first [website deployment](https://github.com/astrologervishwanathguruji-cmd/Vishwanathguruji/actions) succeeds.
+2. Sign in to [Pages CMS](https://app.pagescms.org/) with the GitHub account that owns the website fork. Install the GitHub App for **only** `astrologervishwanathguruji-cmd/Vishwanathguruji`. Use the [free plan](https://pagescms.org/docs/billing/).
+3. Open that repository, select **main**, then **Blog posts**. Bookmark this view. Check that you can see the existing articles. If the form is missing, check the repository and branch before changing anything.
+4. If you handle all updates, leave **Collaborators** empty. To let a trusted client write and publish, use **Collaborators → Invite collaborator** and enter their email. They must sign in with that address. No GitHub account or shared credentials are needed for an invited editor.
+5. Keep GitHub write access with administrators only. Review existing GitHub writers because they also have management access. Enable two-factor authentication on the owner's account. Never share a password, GitHub token or FTP credentials.
 
-Save your blog post cover image (JPG, PNG, or WebP) inside:
-`public/images/`
-*Example*: `public/images/my-new-blog-image.jpg`
+**Who can publish?** Every invited editor can publish directly and manage uploaded blog images. The free plan doesn't restrict them to one branch or prevent deletion of uploaded media. The form disables deleting and renaming posts. The media library is separate from the website's original images. Only invite people you trust to publish. Remove access under [Collaborators](https://pagescms.org/docs/guides/collaborators/) when it is no longer needed.
 
----
+## Write or edit an article
 
-## Step 2: Create a New Markdown File
+1. Open **Blog posts** on **main**. Choose **Write a post**, or search by title and open the article to update.
+2. Enter the title, summary, date and category. The first title gives a new article its link. Use a distinct title in English. Editing the title later keeps the link.
+3. Optionally upload a landscape JPG, PNG or WebP up to 5 MB in **New cover image**. Use a new upload when replacing a cover. Leaving the field empty uses the original cover for older posts or a default image for new posts.
+4. Write the article in the visual editor. Start with the introduction and use level 2 headings for sections. The newest featured article appears at the top of the blog.
+5. Review the entire article, then **Save** once. The date controls ordering, not scheduling. This is a public repository. Images are public on GitHub as soon as they upload.
+6. Check the [live blog](https://vishwanathguruji.com/blog/) after the [deployment](https://github.com/astrologervishwanathguruji-cmd/Vishwanathguruji/actions) finishes. You can keep working on other articles while it runs.
 
-1. Navigate to:
-   `src/content/blogs/`
+## If an update is missing
 
-2. Create a new `.md` file named after your blog's topic/slug:
-   *Example*: `my-new-blog-post.md`
-
-3. Copy and paste the template below into your new file:
-
-```markdown
----
-slug: "my-new-blog-post"
-title: "My New Blog Post Title"
-excerpt: "A short 1-2 sentence preview summary of the post for search engines and cards."
-date: "2026-08-01"
-image: "/images/my-new-blog-image.jpg"
-category: "Astrology"
-featured: false
----
-
-Write your opening introduction paragraph here.
-
-## First Section Heading
-
-Write your section content here. You can use normal text formatting:
-
-• Bullet point 1
-• Bullet point 2
-
-## Second Section Heading
-
-Add as many sections as you like.
-
-## Conclusion
-
-Final summary and contact advice.
-```
-
----
-
-## Header Field Reference
-
-| Field | Description | Example |
-| :--- | :--- | :--- |
-| **`slug`** | Unique URL identifier (lowercase, hyphens) | `"my-new-blog-post"` |
-| **`title`** | Article title displayed at the top | `"How Vastu Shastra Helps Your Home"` |
-| **`excerpt`** | 1-2 sentence preview text used in cards & Google SEO | `"Discover how Vastu Shastra balances natural elements..."` |
-| **`date`** | Publication date (`YYYY-MM-DD`) | `"2026-08-01"` |
-| **`image`** | Image path in `public/images/` | `"/images/my-image.jpg"` |
-| **`category`** | Topic badge shown above title | `"Astrology"`, `"Vastu Shastra"`, `"Doshas"`, `"Remedies"` |
-| **`featured`** | `true` or `false` — whether to highlight as featured post | `false` |
-
----
-
-## Step 3: Test Locally
-
-To test your new blog post on your computer:
-
-```bash
-npm run dev
-```
-
-Visit: `http://localhost:3000/blog/my-new-blog-post`
-
----
-
-## Step 4: Publish to GitHub
-
-```bash
-git add .
-git commit -m "feat: add new blog post - My New Blog Post"
-git push origin main
-```
+- Uploading an image alone does not start deployment. Choose it in the article and save the article. Avoid replacing images in place or removing files that other posts may use.
+- Check the most recent website deployment. If it is queued, let it finish. If a cover is missing, select a fresh upload in the named article and save again.
+- For a temporary connection failure, the administrator can open the latest failed run in Actions and choose **Re-run failed jobs** after other deployments finish.
+- To correct a published article, open it, make the correction and save. Previously committed versions remain available in GitHub history.

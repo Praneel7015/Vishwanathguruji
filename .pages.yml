@@ -1,0 +1,71 @@
+settings:
+  config: false
+  content:
+    merge: true
+
+# Keep the site's shared artwork outside the editable library.
+media:
+  input: public/blog-images
+  output: /blog-images
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+  maxsize: 5MB
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/content/blogs
+    filename: '{primary}.md'
+    subfolders: false
+    create:
+      label: Write a post
+    operations:
+      rename: false
+      delete: false
+    view:
+      primary: title
+      fields: [title, date, category, featured]
+      search: [title, category]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: excerpt
+        label: Short summary
+        type: text
+        required: true
+        description: Write one or two sentences for the blog listing and search results.
+      - name: date
+        label: Article date
+        type: date
+        required: true
+        description: This controls sorting. A future date does not delay publication.
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: Category
+        type: string
+        default: Astrology
+        required: true
+      - name: cover
+        label: New cover image
+        type: image
+        description: Choose a landscape image or leave blank for the original cover on older posts and a default cover on new posts. Upload a new file to change an image.
+      - name: featured
+        label: Feature on the blog
+        type: boolean
+        default: false
+        description: The newest featured article appears at the top of the blog.
+      - name: body
+        label: Article
+        type: rich-text
+        required: true
+        description: Start with the introduction. Use heading level 2 for sections.
+        options:
+          format: markdown
