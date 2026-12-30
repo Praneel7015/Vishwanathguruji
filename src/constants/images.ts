@@ -13,7 +13,7 @@ export const IMG = {
   gurujiSelfie: '/images/guruji-selfie.jpg',
   homeConsult: '/images/home-consult.jpg',
   homeTrust: '/images/home-trust.jpg',
-  homeBanner: '/images/banner.jpg',
+  templePortrait: '/images/guruji-at-temple.jpg',
   homeWhyChoose: '/images/vishwanathguruji.jpg',
   kaalSarpaDosha: '/images/kaal-sarpa-dosha.jpg',
   svc: {

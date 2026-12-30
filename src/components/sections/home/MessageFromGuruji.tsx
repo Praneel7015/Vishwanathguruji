@@ -23,7 +23,7 @@ const VIDEOS = [
   },
   {
     id: 'v3',
-    src: '/videos/guruji03.mp4',
+    src: '/videos/message-from-the-centre.mp4',
     title: 'Messages from the Centre',
   },
   {

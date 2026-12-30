@@ -26,8 +26,8 @@ export default function AboutSummary() {
           <div className="absolute -bottom-4 -right-4 w-full h-full border-2 border-accent" aria-hidden />
           <div className="relative aspect-[4/5] overflow-hidden rounded-sm">
             <Image
-              src={IMG.homeBanner}
-              alt="Best Astrologer in Bangalore — Pandit Sri Vishwanath Guruji"
+              src={IMG.templePortrait}
+              alt="Pandit Sri Vishwanath Guruji standing outside a temple"
               fill
               priority
               className="object-cover"
