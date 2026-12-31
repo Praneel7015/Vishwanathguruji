@@ -43,9 +43,13 @@ export default function ContactBand() {
           <SectionHeader
             align="left"
             accent="Get in Touch"
-            title="Request a Consultation"
-            subtitle="Fill in your details and Guruji's team will contact you within 24 hours."
+            title="Book Your Astrology Consultation in Bangalore"
+            subtitle="If you are looking for an astrologer in Bangalore for personalised Vedic astrology guidance, connect with Pandit Sri Vishwanath Guruji."
           />
+          <div className="space-y-3 mb-6 text-site-text-muted">
+            <p>Discuss your questions, understand your horoscope and receive guidance based on traditional astrology principles.</p>
+            <p>Contact Pandit Sri Vishwanath Guruji today to enquire about an astrology consultation.</p>
+          </div>
           {submitted ? (
             <div className="flex items-start gap-3 bg-accent-pale/60 border border-accent rounded-md p-4 text-primary">
               <CheckCircle2 className="text-accent shrink-0 mt-0.5" />
