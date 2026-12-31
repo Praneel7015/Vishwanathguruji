@@ -5,6 +5,7 @@ import AboutSummary from '@/components/sections/home/AboutSummary';
 import StatsCounterBand from '@/components/sections/home/StatsCounterBand';
 import ServicesGrid from '@/components/sections/home/ServicesGrid';
 import ScrollTicker from '@/components/ui/ScrollTicker';
+import ConsultationTopics from '@/components/sections/home/ConsultationTopics';
 import WhyChooseUs from '@/components/sections/home/WhyChooseUs';
 import TestimonialsCarousel from '@/components/sections/home/TestimonialsCarousel';
 import MessageFromGuruji from '@/components/sections/home/MessageFromGuruji';
@@ -16,32 +17,15 @@ import { SITE_CONFIG } from '@/constants/siteConfig';
 import { TESTIMONIALS } from '@/constants/testimonials';
 import { faqSchema, jsonLd, reviewsSchema } from '@/lib/seo';
 
-const HOME_TITLE = 'Best Astrologer in Bangalore | Top Vastu-Horoscope Specialist';
-const HOME_DESCRIPTION =
-  'Best Astrologer in Bangalore with 35+ years of experience offering expert Vastu and Horoscope Consultant services for career, marriage, health, wealth & success.';
+const HOME_TITLE = 'Astrologer in Bangalore | Pandit Sri Vishwanath Guruji';
 
 export const metadata: Metadata = {
   ...buildMetadata({
     title: HOME_TITLE,
-    description: HOME_DESCRIPTION,
+    description:
+      'Looking for a trusted astrologer in Bangalore? Consult Pandit Sri Vishwanath Guruji for personalised Vedic astrology guidance on marriage, career, business, relationships and Vastu.',
     path: '/',
-    keywords: [
-      'Astrologer',
-      'Horoscope',
-      'vashikaran specialist',
-      'zodiac signs dates',
-      'kundali',
-      'online astrology consultation',
-      'free astrology predictions',
-      'best astrologer in Bangalore Jayanagar',
-      'top astrologer near me',
-      'famous astrologer in Karnataka',
-      'genuine vedic astrologer Bangalore',
-      'astrology consultation Bangalore',
-      'panchamukhi astro centre',
-    ],
   }),
-  // Keep the home title exactly as specified — skip the "%s | Site Name" template.
   title: { absolute: HOME_TITLE },
 };
 
@@ -91,6 +75,7 @@ export default function HomePage() {
       <HeroSlider />
       <AboutSummary />
       <StatsCounterBand />
+      <ConsultationTopics />
       <ServicesGrid />
       <ExpertiseHighlights />
       <ScrollTicker />
@@ -99,6 +84,15 @@ export default function HomePage() {
       <MessageFromGuruji />
       <GurujiGalleryCarousel />
       <PujasBand />
+      <section className="max-w-3xl mx-auto py-16 px-6">
+        <h2 className="font-display text-3xl font-bold text-primary mb-6">Frequently Asked Questions</h2>
+        {HOME_FAQS.map(({ question, answer }) => (
+          <details key={question} className="border-b border-site-border py-4">
+            <summary className="cursor-pointer font-semibold text-primary">{question}</summary>
+            <p className="mt-3 text-site-text-muted">{answer}</p>
+          </details>
+        ))}
+      </section>
       <ContactBand />
     </>
   );

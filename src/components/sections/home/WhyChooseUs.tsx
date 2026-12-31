@@ -1,57 +1,28 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
 import SectionHeader from '@/components/ui/SectionHeader';
-import AccordionItem from '@/components/ui/AccordionItem';
 import { IMG } from '@/constants/images';
 
-const faqs = [
-  {
-    q: 'Why should I believe in astrology?',
-    a: 'Vedic astrology is a 5,000-year-old observational science. Modern seekers find it indispensable not as superstition but as a framework for understanding timing, tendencies, and the karmic conditions of their lives.',
-  },
-  {
-    q: "What makes Guruji's methods different?",
-    a: 'Pandit Sri Vishwanath Guruji combines rigorous classical training with three decades of practical experience. Every remedy is personalised, never generic, and rooted in original Sanskrit texts rather than diluted modern interpretations.',
-  },
-  {
-    q: 'How accurate are the predictions?',
-    a: 'Guruji is direct about what astrology can and cannot do. Tendencies and timing can be read clearly; specific events are framed as probabilities to prepare for, not certainties to fear.',
-  },
-  {
-    q: 'What types of problems can Guruji solve?',
-    a: 'Marriage, career, finance, health, family disputes, black magic protection, vastu corrections, court cases, political success, childlessness, Guruji has counselled across all 13 specialised practice areas listed on this site.',
-  },
-  {
-    q: 'Do I need to visit in person?',
-    a: 'In-person consultation in Jayanagar is preferred for the deepest readings. However, Guruji also offers remote consultations and remedy guidance over phone and WhatsApp for clients across India and abroad.',
-  },
-];
-
 export default function WhyChooseUs() {
-  const [openIndex, setOpenIndex] = useState(0);
-
   return (
     <section className="bg-site-bg py-16 md:py-24">
       <div className="max-w-container mx-auto px-6 grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-center">
         <div>
           <SectionHeader
             align="left"
-            accent="Why Choose Guruji"
-            title="Trusted by Generations of Families"
-            subtitle="A practice built on direct, ethical, classical guidance, not vague predictions."
+            title="Why Consult Pandit Sri Vishwanath Guruji?"
+            subtitle="Choosing an astrologer is a personal decision. It is important to find someone who listens carefully, understands your concerns and explains astrological observations clearly."
           />
-          <div>
-            {faqs.map((f, i) => (
-              <AccordionItem
-                key={f.q}
-                question={f.q}
-                answer={f.a}
-                isOpen={openIndex === i}
-                onToggle={() => setOpenIndex(openIndex === i ? -1 : i)}
-              />
-            ))}
+          <div className="text-site-text-muted leading-relaxed">
+            <p>Pandit Sri Vishwanath Guruji aims to provide:</p>
+            <ul className="mt-4 space-y-3">
+              <li><strong className="text-primary">Individual Attention:</strong> Consultations focused on understanding your personal questions and circumstances.</li>
+              <li><strong className="text-primary">Traditional Astrology Knowledge:</strong> Guidance based on Vedic astrology concepts and horoscope interpretation.</li>
+              <li><strong className="text-primary">Clear Explanations:</strong> Astrological observations explained in an understandable manner.</li>
+              <li><strong className="text-primary">Guidance for Different Life Concerns:</strong> Consultations covering marriage, career, business, family and other personal matters.</li>
+              <li><strong className="text-primary">Personalised Approach:</strong> Guidance based on individual birth details rather than general predictions.</li>
+            </ul>
           </div>
         </div>
 

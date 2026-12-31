@@ -51,7 +51,6 @@ export default function HeroSlider() {
 
   return (
     <section className="relative w-full h-[88vh] min-h-[560px] bg-site-dark-band overflow-hidden">
-      <h1 className="sr-only">Best Astrologer in Bangalore</h1>
       <Swiper
         modules={[Autoplay, Pagination]}
         speed={950}
@@ -72,7 +71,6 @@ export default function HeroSlider() {
         }}
         pagination={{
           clickable: true,
-          el: paginationRef.current,
           bulletClass: 'hero-dot',
           bulletActiveClass: 'hero-dot--active',
         }}
