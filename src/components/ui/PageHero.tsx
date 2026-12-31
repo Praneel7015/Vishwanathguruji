@@ -22,7 +22,7 @@ export default function PageHero({
   actions,
 }: PageHeroProps) {
   return (
-    <section className="relative h-64 md:h-80 w-full overflow-hidden">
+    <section className="relative w-full overflow-hidden">
       <Image
         src={backgroundImage}
         alt={title}
@@ -32,7 +32,7 @@ export default function PageHero({
         sizes="100vw"
       />
       <div className="absolute inset-0 bg-primary/80" />
-      <div className="relative h-full max-w-container mx-auto px-6 flex flex-col items-center justify-center text-center text-site-white">
+      <div className="relative min-h-64 md:min-h-80 max-w-container mx-auto px-6 py-8 flex flex-col items-center justify-center text-center text-site-white">
         <div className="w-10 h-[3px] bg-accent mb-4" />
         <h1 className="font-display text-4xl md:text-5xl font-bold">{title}</h1>
         <nav className="mt-4 flex items-center gap-2 text-sm">
